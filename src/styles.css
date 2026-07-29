@@ -1,0 +1,166 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-safe: var(--safe);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-neon: var(--neon);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.14 0.02 160);
+  --foreground: oklch(0.95 0.05 150);
+  --card: oklch(0.18 0.04 160);
+  --card-foreground: oklch(0.95 0.05 150);
+  --popover: oklch(0.18 0.04 160);
+  --popover-foreground: oklch(0.95 0.05 150);
+  --primary: oklch(0.85 0.24 145);
+  --primary-foreground: oklch(0.14 0.02 160);
+  --secondary: oklch(0.24 0.05 160);
+  --secondary-foreground: oklch(0.95 0.05 150);
+  --muted: oklch(0.20 0.03 160);
+  --muted-foreground: oklch(0.75 0.10 150);
+  --accent: oklch(0.80 0.18 200);
+  --accent-foreground: oklch(0.14 0.02 160);
+  --destructive: oklch(0.68 0.23 25);
+  --destructive-foreground: oklch(0.98 0.01 250);
+  --border: oklch(0.55 0.20 150 / 0.35);
+  --input: oklch(0.30 0.08 160 / 0.5);
+  --ring: oklch(0.85 0.24 145);
+  --safe: oklch(0.85 0.24 145);
+  --warn: oklch(0.82 0.17 80);
+  --danger: oklch(0.68 0.24 22);
+  --neon: oklch(0.85 0.24 145);
+  --gradient-hero: radial-gradient(ellipse at top left, oklch(0.85 0.24 145 / 0.18), transparent 55%),
+    radial-gradient(ellipse at bottom right, oklch(0.80 0.18 200 / 0.15), transparent 55%),
+    linear-gradient(180deg, oklch(0.12 0.02 160), oklch(0.09 0.02 165));
+  --gradient-primary: linear-gradient(135deg, oklch(0.85 0.24 145), oklch(0.80 0.18 200));
+  --gradient-danger: linear-gradient(135deg, oklch(0.68 0.24 22), oklch(0.62 0.24 350));
+  --shadow-glow: 0 0 60px oklch(0.85 0.24 145 / 0.35);
+  --shadow-glow-danger: 0 0 60px oklch(0.68 0.24 22 / 0.4);
+  --shadow-card: 0 20px 60px -20px oklch(0 0 0 / 0.6);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background: var(--background);
+    color: var(--color-foreground);
+    font-family: var(--font-display);
+    min-height: 100vh;
+  }
+  body {
+    background:
+      radial-gradient(ellipse at top left, oklch(0.85 0.24 145 / 0.18), transparent 55%),
+      radial-gradient(ellipse at bottom right, oklch(0.80 0.18 200 / 0.15), transparent 55%),
+      linear-gradient(180deg, oklch(0.12 0.02 160), oklch(0.09 0.02 165));
+    background-attachment: fixed;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, oklch(0.85 0.24 145 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.85 0.24 145 / 0.08) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      oklch(0.85 0.24 145 / 0.03) 3px,
+      oklch(0.85 0.24 145 / 0.03) 4px
+    );
+    z-index: 0;
+  }
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid color-mix(in oklab, var(--primary) 25%, transparent);
+  box-shadow: var(--shadow-card), inset 0 1px 0 oklch(0.85 0.24 145 / 0.1);
+}
+
+@utility glow-primary {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, oklch(0.85 0.24 145 / 0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.85 0.24 145 / 0.10) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-scan { animation: scan-line 2s ease-in-out infinite alternate; }
+.animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
